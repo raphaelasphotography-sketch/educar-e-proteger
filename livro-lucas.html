@@ -52,9 +52,20 @@ section { padding-block: 96px; }
 .nota { margin-top: 14px; font-size: .92rem; color: var(--texto-suave); }
 .escuro .nota { color: var(--argila); }
 
-/* Faixa de reposição de estoque */
-.faixa-estoque { background: var(--mel); color: var(--cacau); text-align: center; padding: 12px 20px; font-size: .98rem; line-height: 1.45; border-bottom: 2px solid var(--tijolo); }
-.faixa-estoque strong { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+/* Popup de reposição de estoque */
+.popup-estoque { border: 0; padding: 0; background: transparent; width: min(560px, calc(100% - 32px)); max-width: none; margin: auto; }
+.popup-caixa h2, .popup-caixa p { overflow-wrap: break-word; }
+.popup-estoque::backdrop { background: rgba(59,37,33,.82); }
+.popup-estoque:not([open]) { display: none; }
+.popup-estoque[open]:not(:modal) { position: fixed; inset: 0; z-index: 100; }
+.popup-caixa { background: var(--creme); color: var(--texto); border: 4px solid var(--mel); border-radius: 28px; padding: 44px 36px 36px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.popup-selo { display: inline-block; background: var(--tijolo); color: var(--creme); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; }
+.popup-caixa h2 { margin-top: 18px; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); color: var(--cacau); }
+.popup-data { margin-top: 16px; font-family: var(--serif); font-size: 1.45rem; color: var(--tijolo); }
+.popup-caixa p + p { margin-top: 12px; }
+.popup-caixa form { margin-top: 28px; }
+.popup-caixa .btn { border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 560px) { .popup-caixa { padding: 36px 22px 26px; } }
 .aviso-envio { margin-top: 16px; background: rgba(226,176,113,.16); border: 1px solid var(--mel); border-radius: 14px; padding: 10px 16px; font-size: .92rem; color: var(--mel); }
 .caixa-preco .aviso-envio { margin: 14px 0 18px; }
 
@@ -443,7 +454,6 @@ document.addEventListener('click',function(ev){
 <!-- Fim do Meta Pixel -->
 </head>
 <body>
-<div class="faixa-estoque" role="status"><strong>Estoque esgotado</strong> Novos livros chegam em 31/12. Você já pode comprar agora: os envios começam na primeira semana de janeiro.</div>
 <nav class="menu" aria-label="Menu principal">
   <div class="wrap">
     <a class="menu-logo" href="index.html"><img src="img/logo-rs.png" alt="Raphaela Spellmeier, página inicial" width="302" height="342"></a>
@@ -628,5 +638,19 @@ document.addEventListener('click',function(ev){
     </ul>
   </div>
 </footer>
+<dialog class="popup-estoque" id="popupEstoque" aria-labelledby="popupTitulo">
+  <div class="popup-caixa">
+    <span class="popup-selo">Aviso importante</span>
+    <h2 id="popupTitulo">O estoque do livro esgotou</h2>
+    <p class="popup-data">Novos livros chegam em <strong>31/12</strong></p>
+    <p>Você já pode comprar agora e garantir o seu. Os envios começam na <strong>primeira semana de janeiro</strong>.</p>
+    <form method="dialog"><button class="btn btn-grande" type="submit">Entendi, quero ver o livro</button></form>
+  </div>
+</dialog>
+<script>
+(function(){var d=document.getElementById('popupEstoque');if(!d)return;
+if(typeof d.showModal==='function'){d.showModal();d.addEventListener('click',function(e){if(e.target===d)d.close();});}
+else{d.setAttribute('open','');d.querySelector('form').addEventListener('submit',function(e){e.preventDefault();d.removeAttribute('open');});}})();
+</script>
 </body>
 </html>
