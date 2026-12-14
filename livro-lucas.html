@@ -52,6 +52,12 @@ section { padding-block: 96px; }
 .nota { margin-top: 14px; font-size: .92rem; color: var(--texto-suave); }
 .escuro .nota { color: var(--argila); }
 
+/* Faixa de reposição de estoque */
+.faixa-estoque { background: var(--mel); color: var(--cacau); text-align: center; padding: 12px 20px; font-size: .98rem; line-height: 1.45; border-bottom: 2px solid var(--tijolo); }
+.faixa-estoque strong { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+.aviso-envio { margin-top: 16px; background: rgba(226,176,113,.16); border: 1px solid var(--mel); border-radius: 14px; padding: 10px 16px; font-size: .92rem; color: var(--mel); }
+.caixa-preco .aviso-envio { margin: 14px 0 18px; }
+
 /* Menu */
 .menu { background: var(--cacau); color: var(--creme); border-bottom: 1px solid var(--linha-clara); }
 .menu .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 12px; }
@@ -437,6 +443,7 @@ document.addEventListener('click',function(ev){
 <!-- Fim do Meta Pixel -->
 </head>
 <body>
+<div class="faixa-estoque" role="status"><strong>Estoque esgotado</strong> Novos livros chegam em 31/12. Você já pode comprar agora: os envios começam na primeira semana de janeiro.</div>
 <nav class="menu" aria-label="Menu principal">
   <div class="wrap">
     <a class="menu-logo" href="index.html"><img src="img/logo-rs.png" alt="Raphaela Spellmeier, página inicial" width="302" height="342"></a>
@@ -473,6 +480,7 @@ document.addEventListener('click',function(ev){
         <p class="sub">Em <em>Lucas aprende sobre crescer</em>, o Lucas acorda no meio da noite com a cama molhada, acha que fez xixi e chama a mãe. É a polução noturna, uma das primeiras mudanças da puberdade, e o que acontece depois é a conversa que todo menino merece ter: sem susto, sem vergonha, e com os pais do lado.</p>
         <p class="preco-hero"><small>R$</small>67<span>+ R$ 10 de frete fixo para todo o Brasil</span></p>
         <div class="acoes"><a class="btn btn-grande" href="https://sun.eduzz.com/KW8Z3EG201">Quero o livro do Lucas</a></div>
+        <p class="aviso-envio">📦 Reposição do estoque em 31/12. Comprando agora, seu livro é enviado na primeira semana de janeiro.</p>
         <ul class="chips"><li>Livro físico ilustrado</li><li>Frete fixo R$ 10</li><li>A partir de 7 anos</li></ul>
       </div>
       <figure class="livro-capa">
@@ -574,6 +582,7 @@ document.addEventListener('click',function(ev){
           <p class="valor"><small>R$</small>67</p>
           <p class="itens">+ R$ 10 de frete fixo</p>
           <p class="itens" style="margin-top:4px">Total: R$ 77, para todo o Brasil</p>
+          <p class="aviso-envio">📦 Estoque esgotado, reposição em 31/12. Envio a partir da primeira semana de janeiro.</p>
           <a class="btn btn-grande" href="https://sun.eduzz.com/KW8Z3EG201">Quero o livro do Lucas</a>
         </div>
       </div>
@@ -588,7 +597,7 @@ document.addEventListener('click',function(ev){
         <details><summary>A partir de que idade?</summary><div class="resposta"><p>A partir de 7 anos. O ideal é ler antes que a primeira polução aconteça, para ele já saber do que se trata.</p></div></details>
         <details><summary>O conteúdo é adequado para a idade dele?</summary><div class="resposta"><p>Sim. O livro fala de crescimento: a polução noturna, as mudanças do corpo e a importância de conversar com os pais, de forma breve e simples, sem nenhuma imagem explícita.</p></div></details>
         <details><summary>Posso ler para a minha filha?</summary><div class="resposta"><p>Pode. Entender o corpo do outro também faz parte de crescer com respeito.</p></div></details>
-        <details><summary>Como é o envio?</summary><div class="resposta"><p>Eu mesma embalo e envio para todo o Brasil. O frete é fixo: R$ 10, para qualquer lugar do Brasil.</p></div></details>
+        <details><summary>Como é o envio?</summary><div class="resposta"><p>Eu mesma embalo e envio para todo o Brasil. O frete é fixo: R$ 10, para qualquer lugar do Brasil.</p><p><strong>Atenção:</strong> o estoque esgotou e os novos livros chegam em 31/12. Você pode comprar agora, e o envio acontece a partir da primeira semana de janeiro.</p></div></details>
       </div>
     </div>
   </section>
