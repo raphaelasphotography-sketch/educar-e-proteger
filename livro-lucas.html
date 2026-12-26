@@ -52,22 +52,6 @@ section { padding-block: 96px; }
 .nota { margin-top: 14px; font-size: .92rem; color: var(--texto-suave); }
 .escuro .nota { color: var(--argila); }
 
-/* Popup de reposição de estoque */
-.popup-estoque { border: 0; padding: 0; background: transparent; width: min(560px, calc(100% - 32px)); max-width: none; margin: auto; }
-.popup-caixa h2, .popup-caixa p { overflow-wrap: break-word; }
-.popup-estoque::backdrop { background: rgba(59,37,33,.82); }
-.popup-estoque:not([open]) { display: none; }
-.popup-estoque[open]:not(:modal) { position: fixed; inset: 0; z-index: 100; }
-.popup-caixa { background: var(--creme); color: var(--texto); border: 4px solid var(--mel); border-radius: 28px; padding: 44px 36px 36px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-.popup-selo { display: inline-block; background: var(--tijolo); color: var(--creme); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; }
-.popup-caixa h2 { margin-top: 18px; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); color: var(--cacau); }
-.popup-data { margin-top: 16px; font-family: var(--serif); font-size: 1.45rem; color: var(--tijolo); }
-.popup-caixa p + p { margin-top: 12px; }
-.popup-caixa form { margin-top: 28px; }
-.popup-caixa .btn { border: 0; cursor: pointer; font-family: inherit; }
-@media (max-width: 560px) { .popup-caixa { padding: 36px 22px 26px; } }
-.aviso-envio { margin-top: 16px; background: rgba(226,176,113,.16); border: 1px solid var(--mel); border-radius: 14px; padding: 10px 16px; font-size: .92rem; color: var(--mel); }
-.caixa-preco .aviso-envio { margin: 14px 0 18px; }
 
 /* Menu */
 .menu { background: var(--cacau); color: var(--creme); border-bottom: 1px solid var(--linha-clara); }
@@ -490,7 +474,6 @@ document.addEventListener('click',function(ev){
         <p class="sub">Em <em>Lucas aprende sobre crescer</em>, o Lucas acorda no meio da noite com a cama molhada, acha que fez xixi e chama a mãe. É a polução noturna, uma das primeiras mudanças da puberdade, e o que acontece depois é a conversa que todo menino merece ter: sem susto, sem vergonha, e com os pais do lado.</p>
         <p class="preco-hero"><small>R$</small>67<span>+ R$ 10 de frete fixo para todo o Brasil</span></p>
         <div class="acoes"><a class="btn btn-grande" href="https://sun.eduzz.com/KW8Z3EG201">Quero o livro do Lucas</a></div>
-        <p class="aviso-envio">📦 Reposição do estoque em 31/12. Comprando agora, seu livro é enviado na primeira semana de janeiro.</p>
         <ul class="chips"><li>Livro físico ilustrado</li><li>Frete fixo R$ 10</li><li>A partir de 7 anos</li></ul>
       </div>
       <figure class="livro-capa">
@@ -592,7 +575,6 @@ document.addEventListener('click',function(ev){
           <p class="valor"><small>R$</small>67</p>
           <p class="itens">+ R$ 10 de frete fixo</p>
           <p class="itens" style="margin-top:4px">Total: R$ 77, para todo o Brasil</p>
-          <p class="aviso-envio">📦 Estoque esgotado, reposição em 31/12. Envio a partir da primeira semana de janeiro.</p>
           <a class="btn btn-grande" href="https://sun.eduzz.com/KW8Z3EG201">Quero o livro do Lucas</a>
         </div>
       </div>
@@ -607,7 +589,7 @@ document.addEventListener('click',function(ev){
         <details><summary>A partir de que idade?</summary><div class="resposta"><p>A partir de 7 anos. O ideal é ler antes que a primeira polução aconteça, para ele já saber do que se trata.</p></div></details>
         <details><summary>O conteúdo é adequado para a idade dele?</summary><div class="resposta"><p>Sim. O livro fala de crescimento: a polução noturna, as mudanças do corpo e a importância de conversar com os pais, de forma breve e simples, sem nenhuma imagem explícita.</p></div></details>
         <details><summary>Posso ler para a minha filha?</summary><div class="resposta"><p>Pode. Entender o corpo do outro também faz parte de crescer com respeito.</p></div></details>
-        <details><summary>Como é o envio?</summary><div class="resposta"><p>Eu mesma embalo e envio para todo o Brasil. O frete é fixo: R$ 10, para qualquer lugar do Brasil.</p><p><strong>Atenção:</strong> o estoque esgotou e os novos livros chegam em 31/12. Você pode comprar agora, e o envio acontece a partir da primeira semana de janeiro.</p></div></details>
+        <details><summary>Como é o envio?</summary><div class="resposta"><p>Eu mesma embalo e envio para todo o Brasil. O frete é fixo: R$ 10, para qualquer lugar do Brasil.</p></div></details>
       </div>
     </div>
   </section>
@@ -638,19 +620,5 @@ document.addEventListener('click',function(ev){
     </ul>
   </div>
 </footer>
-<dialog class="popup-estoque" id="popupEstoque" aria-labelledby="popupTitulo">
-  <div class="popup-caixa">
-    <span class="popup-selo">Aviso importante</span>
-    <h2 id="popupTitulo">O estoque do livro esgotou</h2>
-    <p class="popup-data">Novos livros chegam em <strong>31/12</strong></p>
-    <p>Você já pode comprar agora e garantir o seu. Os envios começam na <strong>primeira semana de janeiro</strong>.</p>
-    <form method="dialog"><button class="btn btn-grande" type="submit">Entendi, quero ver o livro</button></form>
-  </div>
-</dialog>
-<script>
-(function(){var d=document.getElementById('popupEstoque');if(!d)return;
-if(typeof d.showModal==='function'){d.showModal();d.addEventListener('click',function(e){if(e.target===d)d.close();});}
-else{d.setAttribute('open','');d.querySelector('form').addEventListener('submit',function(e){e.preventDefault();d.removeAttribute('open');});}})();
-</script>
 </body>
 </html>
