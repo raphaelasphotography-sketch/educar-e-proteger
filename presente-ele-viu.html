@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ele viu. E agora? · Presente da live</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Presente para quem participou da live: guia de conversa Ele viu. E agora?">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1002049802374349');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1002049802374349&ev=PageView&noscript=1"></noscript>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EFE8DF;color:#2b2420;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.wrap{max-width:520px;margin:0 auto;padding:44px 22px 56px}
+.tag{display:inline-block;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:#2b2420;color:#EFE8DF;padding:7px 14px;border-radius:20px}
+h1{font-size:44px;line-height:1.05;margin:22px 0 16px}
+mark{background:#FFE45C;padding:0 4px;color:inherit}
+.sub{font-size:18px;margin:0 0 26px}
+.cartao{background:#fff;border-radius:16px;padding:26px 22px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+label{display:block;font-weight:bold;font-size:16px;margin:0 0 6px}
+.ajuda{display:block;font-size:13px;color:#8a7d70;margin:-2px 0 6px}
+input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid #d8cdbf;border-radius:10px;background:#fbf8f4;margin-bottom:18px}
+input:focus{outline:none;border-color:#2b2420}
+button,.btn{display:block;width:100%;font-family:Arial,sans-serif;font-weight:bold;font-size:17px;padding:16px;border:0;border-radius:12px;background:#2b2420;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+button:disabled{opacity:.6}
+.erro{display:none;color:#b3261e;font-size:14px;margin:0 0 12px}
+.priv{font-size:12.5px;color:#8a7d70;text-align:center;margin:12px 0 0}
+.lista{padding-left:20px;margin:0 0 26px}.lista li{margin:4px 0}
+#pronto{display:none;text-align:center}
+#pronto h2{font-size:28px;margin:0 0 10px}
+.btn.amarelo{background:#FFE45C;color:#2b2420;margin:18px 0 10px}
+.assina{text-align:center;color:#8a7d70;font-size:14px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Presente da live 👒</span>
+  <h1>Ele viu.<br><mark>E agora?</mark></h1>
+  <p class="sub">O guia pra quando você descobre que seu filho teve acesso a conteúdo adulto.</p>
+  <ul class="lista">
+    <li>O que fazer antes de falar com ele</li>
+    <li>A conversa em 5 passos</li>
+    <li>Frases prontas pra cada idade</li>
+    <li>O que responder quando ele diz "eu não vi nada"</li>
+    <li>Quando não é só conversa</li>
+  </ul>
+
+  <form class="cartao" id="form" novalidate>
+    <label for="nome">Seu nome</label>
+    <input type="text" id="nome" autocomplete="given-name" required>
+    <label for="email">Seu e-mail</label>
+    <input type="email" id="email" autocomplete="email" required>
+    <label for="filhos">Idade dos seus filhos</label>
+    <span class="ajuda">Exemplo: menino de 9 e menina de 5</span>
+    <input type="text" id="filhos" required>
+    <p class="erro" id="erro"></p>
+    <button type="submit" id="enviar">Quero o meu guia</button>
+    <p class="priv">Seus dados ficam só comigo. Nada de spam.</p>
+  </form>
+
+  <div class="cartao" id="pronto">
+    <h2 id="pronto-titulo">Pronto! 💛</h2>
+    <p>Seu guia está aqui. Salva no celular pra ter à mão quando precisar.</p>
+    <a class="btn amarelo" href="presente/ele-viu-e-agora-eb5c9281.pdf" target="_blank" rel="noopener" download>Baixar o guia (PDF)</a>
+    <p style="font-size:14px;color:#8a7d70">Lê com calma antes de conversar com ele. Não precisa ser perfeito, precisa ser com amor.</p>
+  </div>
+
+  <p class="assina">Raphaela Spellmeier · Mãe do Bernardo · Mestre em Psicologia Educacional<br>@raphaelaspellmeier</p>
+</div>
+<script>
+(function () {
+  // Mesmo Google Forms do obrigado do guia: chega marcado com [Presente live 23/12]
+  var URL_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScG9fEHOUjoqxi2-w_Wt87rxgG0JIi3pRed2-NatMBHYkzg-g/formResponse';
+  var form = document.getElementById('form'), erro = document.getElementById('erro'), bt = document.getElementById('enviar');
+  function v(id) { return document.getElementById(id).value.trim(); }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var nome = v('nome'), email = v('email'), filhos = v('filhos');
+    var falta = !nome ? 'nome' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'email' : !filhos ? 'filhos' : '';
+    if (falta) {
+      erro.textContent = falta === 'nome' ? 'Me fala o seu nome.' : falta === 'email' ? 'Confere o seu e-mail.' : 'Me conta a idade dos seus filhos.';
+      erro.style.display = 'block'; document.getElementById(falta).focus(); return;
+    }
+    erro.style.display = 'none'; bt.disabled = true; bt.textContent = 'Enviando…';
+    var d = new URLSearchParams();
+    d.append('entry.1590682038', nome);
+    d.append('entry.1836471049', 'E-mail: ' + email);
+    d.append('entry.1773940960', filhos);
+    d.append('entry.1581348193', '[Presente live 23/12] ' + email);
+    fetch(URL_FORM, { method: 'POST', mode: 'no-cors', body: d }).then(pronto, pronto);
+  });
+  function pronto() {
+    document.getElementById('pronto-titulo').textContent = 'Pronto, ' + v('nome').split(' ')[0] + '! 💛';
+    form.style.display = 'none';
+    var p = document.getElementById('pronto'); p.style.display = 'block'; p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'Presente live: Ele viu. E agora?' });
+  }
+})();
+</script>
+</body>
+</html>
